@@ -1,0 +1,19 @@
+{
+  "name": "dynamo-alembic",
+  "version": "1.0.0",
+  "description": "G0517: Dynamo Alembic — A single-screen 2D HTML5 Canvas condense-driven puzzle game set in hydroelectric turbine pits.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check js/main.js"
+  },
+  "keywords": [
+    "html5-canvas",
+    "puzzle-game",
+    "javascript",
+    "game-dev",
+    "alembic",
+    "g0517"
+  ],
+  "license": "MIT"
+}
