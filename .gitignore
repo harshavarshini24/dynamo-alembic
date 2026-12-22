@@ -1,0 +1,12 @@
+# OS generated
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Node / Build (none required)
+node_modules/
+dist/
