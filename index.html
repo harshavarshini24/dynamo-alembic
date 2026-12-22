@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0517: Dynamo Alembic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge">G0517</span>
+        <h1>Dynamo Alembic</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-mute" class="icon-btn" title="Toggle Sound">🔊 Sound</button>
+        <button id="btn-pause" class="icon-btn" title="Pause / Resume">⏸ Pause</button>
+        <button id="btn-restart" class="icon-btn primary" title="Instant Restart (R)">↻ Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="960" height="580"></canvas>
+
+      <!-- Title Overlay -->
+      <div id="overlay-start" class="overlay active">
+        <div class="card">
+          <div class="card-tag">Puzzle · Medium · Hydroelectric Turbine Pit</div>
+          <h2>Dynamo Alembic</h2>
+          <p class="subtitle">
+            Condense rising vapor fractions through the flywheel-coil alembic to isolate pure elixirs without overheating flasks.
+          </p>
+          <div class="controls-grid">
+            <div><kbd>A / D</kbd> or <kbd>← / →</kbd> or Mouse — Move Carriage</div>
+            <div><kbd>Space</kbd> / <kbd>W</kbd> / Hold Click — Condense Vapor</div>
+            <div><kbd>Shift</kbd> / <kbd>S</kbd> / Right-Click — Vent & Cool</div>
+            <div><kbd>R</kbd> Instant Restart · <kbd>P</kbd> Pause</div>
+          </div>
+          <div class="level-select">
+            <button id="btn-start-l1" class="cta-btn">Play Level 1: Calm Pit</button>
+            <button id="btn-start-l2" class="cta-btn secondary">Play Level 2: Multi-Node</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay">
+        <div class="card compact">
+          <h2>Paused</h2>
+          <p class="subtitle">Flywheel-coil alembic suspended.</p>
+          <div class="level-select">
+            <button id="btn-resume" class="cta-btn">Resume</button>
+            <button id="btn-pause-menu" class="cta-btn secondary">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Complete Overlay -->
+      <div id="overlay-win" class="overlay">
+        <div class="card compact">
+          <div class="card-tag success">Distillation Complete</div>
+          <h2 id="win-title">Level Cleared!</h2>
+          <p id="win-summary" class="subtitle"></p>
+          <div class="stats-row">
+            <div class="stat"><span id="win-elixirs">0</span><label>Elixirs</label></div>
+            <div class="stat"><span id="win-score">0</span><label>Score</label></div>
+            <div class="stat"><span id="win-heat">0%</span><label>Peak Heat</label></div>
+          </div>
+          <div class="level-select">
+            <button id="btn-next-level" class="cta-btn">Next Level</button>
+            <button id="btn-win-restart" class="cta-btn secondary">Replay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="overlay-lose" class="overlay">
+        <div class="card compact">
+          <div class="card-tag danger">Containment Lost</div>
+          <h2 id="lose-title">System Overheated</h2>
+          <p id="lose-summary" class="subtitle"></p>
+          <div class="stats-row">
+            <div class="stat"><span id="lose-elixirs">0</span><label>Isolated</label></div>
+            <div class="stat"><span id="lose-score">0</span><label>Score</label></div>
+            <div class="stat"><span id="lose-lost">0</span><label>Dropped</label></div>
+          </div>
+          <div class="level-select">
+            <button id="btn-lose-restart" class="cta-btn">Instant Restart</button>
+            <button id="btn-lose-menu" class="cta-btn secondary">Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-hint">
+      <span><strong>Goal:</strong> Match condensed elixir tokens to glowing flasks. Keep heat below 100% and guard tokens against wind gusts &amp; backspin torque spikes!</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
